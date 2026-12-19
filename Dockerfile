@@ -33,5 +33,8 @@ COPY --from=frontend-build /app/frontend/dist frontend/dist
 ENV FRONTEND_DIST=/app/frontend/dist
 EXPOSE 3000
 
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD ["node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+
 WORKDIR /app/backend
 CMD ["node", "dist/backend/src/server.js"]
